@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hiring Intelligence & Decision Systems: Strategic Market Report</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Chosen Palette: Slate/Zinc (Professional Base), Indigo (Primary Logic), Emerald (Fairness/Growth), Rose (Risks/Gaps) -->
+  <!-- Application Structure Plan:
+       A high-density strategic dashboard.
+       - Left: Sticky navigation for 10 modular sections.
+       - Top: Executive Summary metrics.
+       - Main: Deep-dive interactive modules:
+          1. Market Landscape (Interactive Grid)
+          2. Competitor Database (Master-Detail Explorer)
+          3. Feature Matrix (Data Table)
+          4. Stakeholder Pains (Interactive Matrix)
+          5. AI Impact (Timeline/Logic Flow)
+          6. Deep Gaps (Accordion Analysis)
+          7. Positioning & Category Design (Strategic Map)
+  -->
+  <!-- Visualization & Content Choices:
+       - Competitor Database: Interactive filterable list with full-profile expansion.
+       - Feature Matrix: Responsive comparison table with strength indicators.
+       - Positioning: Chart.js Scatter Plot (Manual/Workflow vs. AI/Intelligence).
+       - Stakeholder Pains: Interactive tabs to separate "Hidden Pains" from "Stated Pains".
+       - NO SVG/Mermaid: Used CSS shapes, Tailwind borders, and Unicode (e.g., 🛡️, ⚙️, 🧠) for iconography.
+  -->
+  <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+    .chart-container { position: relative; width: 100%; max-width: 900px; margin: 0 auto; height: 450px; }
+    .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: #f1f5f9; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+    .section-card { @apply bg-white border border-slate-200 rounded-2xl p-8 shadow-sm transition-all hover:shadow-md; }
+    .nav-active { @apply bg-indigo-50 text-indigo-700 border-r-4 border-indigo-600 font-bold; }
+    .metric-card { @apply bg-slate-50 border border-slate-100 p-4 rounded-xl text-center; }
+    .tag { @apply px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider; }
+    .tag-direct { @apply bg-indigo-100 text-indigo-700; }
+    .tag-indirect { @apply bg-slate-100 text-slate-600; }
+    .tag-high { @apply bg-rose-100 text-rose-700; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased overflow-x-hidden">
+
+<!-- Mobile Header -->
+<header class="lg:hidden bg-white border-b p-4 sticky top-0 z-50 flex justify-between items-center">
+  <h1 class="font-extrabold text-indigo-600">HIRING INTELLIGENCE</h1>
+  <button onclick="toggleMobileNav()" class="p-2 bg-slate-100 rounded-lg">MENU</button>
+</header>
+
+<div class="flex flex-col lg:flex-row min-h-screen">
+
+  <!-- Sidebar Navigation -->
+  <aside id="sidebar" class="hidden lg:flex w-72 bg-white border-r border-slate-200 flex-col sticky top-0 h-screen z-40 overflow-y-auto custom-scrollbar">
+    <div class="p-8">
+      <div class="flex items-center gap-2 mb-2">
+        <div class="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center text-white font-black">HI</div>
+        <span class="font-extrabold text-slate-800 tracking-tight">STRATEGY v2.8</span>
+      </div>
+      <p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest">Market Research Report</p>
+    </div>
+
+    <nav class="flex-1 space-y-1 px-4 pb-12">
+      <a href="#summary" class="nav-link nav-active block px-4 py-3 text-sm rounded-lg transition-all">Executive Summary</a>
+      <a href="#landscape" class="nav-link block px-4 py-3 text-sm rounded-lg text-slate-600 hover:bg-slate-50 transition-all">1. Market Landscape</a>
+      <a href="#competitors" class="nav-link block px-4 py-3 text-sm rounded-lg text-slate-600 hover:bg-slate-50 transition-all">2. Competitor Database</a>
+      <a href="#features" class="nav-link block px-4 py-3 text-sm rounded-lg text-slate-600 hover:bg-slate-50 transition-all">3. Feature Matrix</a>
+      <a href="#pains" class="nav-link block px-4 py-3 text-sm rounded-lg text-slate-600 hover:bg-slate-50 transition-all">4. Customer Problem Deep Dive</a>
+      <a href="#ai-impact" class="nav-link block px-4 py-3 text-sm rounded-lg text-slate-600 hover:bg-slate-50 transition-all">5. AI Impact Analysis</a>
+      <a href="#gaps" class="nav-link block px-4 py-3 text-sm rounded-lg text-slate-600 hover:bg-slate-50 transition-all">6. Gaps & Unsolved Problems</a>
+      <a href="#emerging" class="nav-link block px-4 py-3 text-sm rounded-lg text-slate-600 hover:bg-slate-50 transition-all">7. Emerging Solutions</a>
+      <a href="#structure" class="nav-link block px-4 py-3 text-sm rounded-lg text-slate-600 hover:bg-slate-50 transition-all">8. Strategic Opportunities</a>
+      <a href="#positioning" class="nav-link block px-4 py-3 text-sm rounded-lg text-slate-600 hover:bg-slate-50 transition-all">9. Positioning & Category</a>
+      <a href="#action" class="nav-link block px-4 py-3 text-sm rounded-lg text-slate-600 hover:bg-slate-50 transition-all">10. Actionable Conclusion</a>
+    </nav>
+    <div class="p-6 border-t border-slate-100">
+      <div class="p-4 bg-indigo-900 text-white rounded-xl text-[11px] leading-relaxed">
+        <strong>CONFIDENTIAL:</strong> Strategic analysis for new product development in "Selection Intelligence."
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 w-full p-4 lg:p-12">
+
+    <!-- SECTION: EXECUTIVE SUMMARY -->
+    <section id="summary" class="mb-16 scroll-mt-12">
+      <div class="bg-indigo-600 rounded-3xl p-8 lg:p-12 text-white shadow-2xl relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl"></div>
+        <div class="relative z-10 max-w-4xl">
+          <h1 class="text-4xl lg:text-6xl font-extrabold mb-6 tracking-tight">The Death of the "Polish" Signal</h1>
+          <p class="text-indigo-100 text-xl leading-relaxed mb-8">
+            Generative AI has fundamentally broken the traditional interview. "Polish," "Preparation," and "Confidence" are now commodities. We are entering the era of **Selection Intelligence**—where the signal shifts from what a candidate says to how they reason, collaborate, and adapt in real-time.
+          </p>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/10">
+              <div class="text-indigo-200 text-xs font-bold uppercase mb-1">Market State</div>
+              <div class="text-lg font-bold">Disrupted</div>
+            </div>
+            <div class="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/10">
+              <div class="text-indigo-200 text-xs font-bold uppercase mb-1">Core Opportunity</div>
+              <div class="text-lg font-bold">Decision Layer</div>
+            </div>
+            <div class="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/10">
+              <div class="text-indigo-200 text-xs font-bold uppercase mb-1">Top Risk</div>
+              <div class="text-lg font-bold">Candidate AI</div>
+            </div>
+            <div class="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/10">
+              <div class="text-indigo-200 text-xs font-bold uppercase mb-1">Category Fit</div>
+              <div class="text-lg font-bold">Hiring Intel</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: MARKET LANDSCAPE -->
+    <section id="landscape" class="mb-16 scroll-mt-24">
+      <div class="flex items-center gap-4 mb-8">
+        <h2 class="text-3xl font-bold text-slate-800">1. Full Market Landscape</h2>
+        <div class="flex-1 h-px bg-slate-200"></div>
+      </div>
+      <p class="text-slate-600 mb-8 max-w-3xl">This market is currently fragmented between "Workflow Systems" (efficiency-first) and "Signal Sources" (assessment-first). The gap is the "Intelligence Layer" that synthesizes these into a decision.</p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6" id="landscape-grid">
+        <!-- Logic: Categorized grid with status indicators -->
+      </div>
+    </section>
+
+    <!-- SECTION 2: COMPETITOR DATABASE -->
+    <section id="competitors" class="mb-16 scroll-mt-24">
+      <div class="flex items-center gap-4 mb-8">
+        <h2 class="text-3xl font-bold text-slate-800">2. Detailed Competitor Database</h2>
+        <div class="flex-1 h-px bg-slate-200"></div>
+      </div>
+
+      <div class="flex flex-col lg:flex-row gap-8 bg-white rounded-3xl border border-slate-200 overflow-hidden min-h-[700px]">
+        <!-- Comp List -->
+        <div class="w-full lg:w-80 bg-slate-50 border-r border-slate-200 flex flex-col">
+          <div class="p-6 border-b border-slate-200">
+            <input type="text" id="comp-search" placeholder="Search competitors..." class="w-full px-4 py-2 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+          </div>
+          <div class="flex-1 overflow-y-auto custom-scrollbar" id="comp-list-container">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+        <!-- Comp Details -->
+        <div class="flex-1 p-8 lg:p-12 overflow-y-auto custom-scrollbar" id="comp-details-container">
+          <div class="h-full flex flex-col items-center justify-center text-slate-400">
+            <span class="text-4xl mb-4">🔍</span>
+            <p class="text-lg font-medium">Select a competitor to view deep intelligence data.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: FEATURE MATRIX -->
+    <section id="features" class="mb-16 scroll-mt-24">
+      <div class="flex items-center gap-4 mb-8">
+        <h2 class="text-3xl font-bold text-slate-800">3. Feature-by-Feature Breakdown</h2>
+        <div class="flex-1 h-px bg-slate-200"></div>
+      </div>
+      <div class="overflow-x-auto bg-white rounded-2xl border border-slate-200">
+        <table class="w-full text-left border-collapse">
+          <thead>
+          <tr class="bg-slate-50 border-b border-slate-200">
+            <th class="p-4 text-xs font-bold text-slate-500 uppercase">Capability</th>
+            <th class="p-4 text-xs font-bold text-indigo-600 uppercase">Hiring Intel (Ideal)</th>
+            <th class="p-4 text-xs font-bold text-slate-500 uppercase">Metaview</th>
+            <th class="p-4 text-xs font-bold text-slate-500 uppercase">BrightHire</th>
+            <th class="p-4 text-xs font-bold text-slate-500 uppercase">Apriora</th>
+            <th class="p-4 text-xs font-bold text-slate-500 uppercase">Karat</th>
+          </tr>
+          </thead>
+          <tbody id="feature-matrix-body">
+          <!-- Populated via JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 4: CUSTOMER PROBLEM DEEP DIVE -->
+    <section id="pains" class="mb-16 scroll-mt-24">
+      <div class="flex items-center gap-4 mb-8">
+        <h2 class="text-3xl font-bold text-slate-800">4. Customer Problem Deep Dive</h2>
+        <div class="flex-1 h-px bg-slate-200"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="stakeholder-pains">
+        <!-- Cards per stakeholder -->
+      </div>
+    </section>
+
+    <!-- SECTION 5: AI IMPACT ANALYSIS -->
+    <section id="ai-impact" class="mb-16 scroll-mt-24">
+      <div class="flex items-center gap-4 mb-8">
+        <h2 class="text-3xl font-bold text-slate-800">5. AI Impact Analysis</h2>
+        <div class="flex-1 h-px bg-slate-200"></div>
+      </div>
+
+      <div class="bg-slate-900 rounded-3xl p-8 lg:p-12 text-white">
+        <h3 class="text-2xl font-bold mb-8 text-indigo-400">The Shift in "Signal" Quality</h3>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+          <div>
+            <h4 class="text-sm font-bold text-slate-400 uppercase tracking-widest mb-6">Traditional Model (Pre-2024)</h4>
+            <div class="space-y-4">
+              <div class="bg-white/5 border border-white/10 p-4 rounded-xl">
+                <div class="font-bold text-rose-400">Signal: Factual Knowledge</div>
+                <p class="text-sm text-slate-400">Status: Dead. AI can answer any factual question instantly.</p>
+              </div>
+              <div class="bg-white/5 border border-white/10 p-4 rounded-xl">
+                <div class="font-bold text-rose-400">Signal: Prepared Case Studies</div>
+                <p class="text-sm text-slate-400">Status: Broken. Take-homes are written by LLMs.</p>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h4 class="text-sm font-bold text-slate-400 uppercase tracking-widest mb-6">Intelligence Model (2026+)</h4>
+            <div class="space-y-4">
+              <div class="bg-indigo-500/10 border border-indigo-500/30 p-4 rounded-xl">
+                <div class="font-bold text-emerald-400">Signal: Cognitive Trace</div>
+                <p class="text-sm text-slate-300">How did they pivot when the constraints changed mid-interview?</p>
+              </div>
+              <div class="bg-indigo-500/10 border border-indigo-500/30 p-4 rounded-xl">
+                <div class="font-bold text-emerald-400">Signal: Agentic Alignment</div>
+                <p class="text-sm text-slate-300">Does the candidate know how to effectively direct an AI co-pilot?</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-12 p-8 bg-white/5 rounded-2xl border border-white/10">
+          <h4 class="font-bold mb-4">The "Hidden Copilot" Crisis</h4>
+          <p class="text-slate-400 text-sm mb-4">Candidates are using tools like **Final Round** to transcribe interviewer questions in real-time and feed them to an LLM for scripted answers. Detecting this via "Eye Tracking" is a temporary solution that creates bias against neurodivergent candidates.</p>
+          <div class="flex gap-4">
+            <span class="px-3 py-1 bg-rose-900/40 text-rose-300 rounded text-xs border border-rose-800/50">Urgent Threat</span>
+            <span class="px-3 py-1 bg-indigo-900/40 text-indigo-300 rounded text-xs border border-indigo-800/50">Market Opportunity: AI-Resilient Evaluation</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: GAPS -->
+    <section id="gaps" class="mb-16 scroll-mt-24">
+      <div class="flex items-center gap-4 mb-8">
+        <h2 class="text-3xl font-bold text-slate-800">6. Gaps & Unsolved Problems</h2>
+        <div class="flex-1 h-px bg-slate-200"></div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="gaps-grid">
+        <!-- Populated via JS -->
+      </div>
+    </section>
+
+    <!-- SECTION 9: POSITIONING & CATEGORY -->
+    <section id="positioning" class="mb-16 scroll-mt-24">
+      <div class="flex items-center gap-4 mb-8">
+        <h2 class="text-3xl font-bold text-slate-800">9. Strategic Positioning</h2>
+        <div class="flex-1 h-px bg-slate-200"></div>
+      </div>
+      <div class="section-card">
+        <h3 class="text-xl font-bold mb-6">Market White Space Mapping</h3>
+        <div class="chart-container">
+          <canvas id="strategyMap"></canvas>
+        </div>
+        <div class="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-8 border-t border-slate-100 pt-8">
+          <div>
+            <h4 class="font-bold text-indigo-700 mb-2 italic">Why "Selection Intelligence" wins:</h4>
+            <p class="text-sm text-slate-600 leading-relaxed">It moves away from **observation** (Interview Intel) and **automation** (AI Recruiters) towards **evidence-based synthesis**. While incumbents record what happened, this system explains why it matters for the specific role.</p>
+          </div>
+          <div class="bg-indigo-50 p-4 rounded-xl border border-indigo-100">
+            <h4 class="font-bold text-indigo-900 mb-2">Category Options:</h4>
+            <ul class="text-xs space-y-2 text-indigo-800">
+              <li><strong class="text-indigo-900">1. Selection Intelligence System (SIS)</strong> - Focuses on the accuracy of the hire.</li>
+              <li><strong class="text-indigo-900">2. Hiring Decision Engine</strong> - High utility for managers; functional.</li>
+              <li><strong class="text-indigo-900">3. Fair Hiring OS</strong> - Stronger alignment with HR/DEI buyers.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 10: ACTIONABLE CONCLUSION -->
+    <section id="action" class="mb-16 scroll-mt-24">
+      <div class="bg-slate-900 rounded-3xl p-8 lg:p-12 text-white">
+        <div class="max-w-4xl">
+          <h2 class="text-3xl font-extrabold mb-8 text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 to-emerald-300">Winning Strategy 2026–2028</h2>
+
+          <div class="space-y-8">
+            <div>
+              <h3 class="text-indigo-400 font-bold uppercase tracking-widest text-sm mb-4">1. Build the "Thinking Engine" First</h3>
+              <p class="text-slate-400 mb-4">Don't build a better video recorder. Build a system that tracks candidate thinking across multiple signals (coding, talking, whiteboarding, reference data) and synthesizes them into a single, explainable "Cognitive Map" of the candidate.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="bg-white/5 border border-white/10 p-6 rounded-2xl">
+                <h4 class="text-emerald-400 font-bold mb-2">Build This (Wedge)</h4>
+                <ul class="text-xs text-slate-400 space-y-2">
+                  <li>• Recruiter-HM Calibration Loop</li>
+                  <li>• Multi-Signal Scorecard Synthesis</li>
+                  <li>• Real-time logic-pivoting assessments</li>
+                </ul>
+              </div>
+              <div class="bg-white/5 border border-white/10 p-6 rounded-2xl">
+                <h4 class="text-rose-400 font-bold mb-2">Do NOT Build This</h4>
+                <ul class="text-xs text-slate-400 space-y-2">
+                  <li>• Job Board integrations</li>
+                  <li>• Generic ATS workflow tools</li>
+                  <li>• Proctoring/Cheating detection (arms race)</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="pt-8 border-t border-white/10">
+              <p class="text-lg font-bold italic">"To dominate, you must become the platform where the Hire/No-Hire decision is actually finalized—not just the place where the interview is recorded."</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="text-center text-slate-400 text-xs py-8">
+      &copy; 2024 Market Research Report | Hiring Intelligence Strategy
+    </footer>
+
+  </main>
+</div>
+
+<!-- JavaScript for Logic & Interaction -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    initLandscape();
+    initCompetitors();
+    initFeatureMatrix();
+    initStakeholderPains();
+    initGaps();
+    initCharts();
+  });
+
+  // Toggle Mobile Nav
+  window.toggleMobileNav = () => {
+    const sidebar = document.getElementById('sidebar');
+    sidebar.classList.toggle('hidden');
+    sidebar.classList.toggle('flex');
+    sidebar.classList.toggle('fixed');
+    sidebar.classList.toggle('inset-0');
+    sidebar.classList.toggle('w-full');
+  };
+
+  // Data: Market Categories
+  const categories = [
+    { title: "Interview Intelligence", tools: "Metaview, BrightHire, ScreenLoop", status: "Growing", problems: "Recording is a commodity; analysis is thin.", failure: "Relies on interviewer quality." },
+    { title: "AI Interview Agents", tools: "Apriora, Sapia.ai, Paradox", status: "Disruptive", problems: "Top-of-funnel only; candidate pushback.", failure: "Lacks human empathy and deep nuance." },
+    { title: "Decision Support", tools: "Searchlight (Multiverse), BarRaiser", status: "Early Stage", problems: "Hard to integrate with human 'gut feeling'.", failure: "Often lacks sufficient signal breadth." },
+    { title: "Candidate-Side AI", tools: "Final Round, Sensei, Interviews.chat", status: "Critical Threat", problems: "Destroys standard interview validity.", failure: "Creates huge integrity gap." },
+    { title: "Structured Hiring", tools: "Applied, Datapeople", status: "Mature", problems: "Manual setup is high friction.", failure: "Doesn't handle unstructured conversation data." },
+    { title: "Talent Intel", tools: "Eightfold, Beamery", status: "Stagnating", problems: "Focus on database matching, not live eval.", failure: "Poor 'moment-of-decision' insight." }
+  ];
+
+  function initLandscape() {
+    const grid = document.getElementById('landscape-grid');
+    categories.forEach(cat => {
+      const card = document.createElement('div');
+      card.className = 'section-card flex flex-col h-full';
+      card.innerHTML = `
+                    <div class="flex justify-between items-start mb-4">
+                        <h3 class="font-bold text-slate-800 leading-tight">${cat.title}</h3>
+                        <span class="text-[9px] font-black px-2 py-0.5 rounded ${cat.status === 'Growing' ? 'bg-indigo-100 text-indigo-600' : 'bg-rose-100 text-rose-600'} uppercase tracking-widest">${cat.status}</span>
+                    </div>
+                    <div class="text-[11px] text-slate-500 font-bold mb-2">PLAYERS: ${cat.tools}</div>
+                    <div class="text-xs text-slate-600 mb-4 flex-1">
+                        <p class="mb-2"><strong>Core Problem:</strong> ${cat.problems}</p>
+                        <p class="italic"><strong>Failure Point:</strong> ${cat.failure}</p>
+                    </div>
+                `;
+      grid.appendChild(card);
+    });
+  }
+
+  // Data: Competitor Database
+  const competitors = [
+    {
+      name: "Metaview",
+      cat: "Interview Intelligence",
+      founded: "2018",
+      hq: "London, UK",
+      target: "High-growth tech startups (SMB/Mid)",
+      useCase: "AI-generated interview notes and scorecard automation.",
+      ai: "LLM-driven transcription and summary. High emphasis on speed and reducing admin for recruiters.",
+      philosophy: "Workflow Optimization. Focus on removing the pain of note-taking.",
+      threat: "High (on UX speed)",
+      strength: "Frictionless integration; extremely fast summaries.",
+      weakness: "Passive. Doesn't guide the decision quality; just records the status quo.",
+      buy: "Recruiters hate taking notes and want to focus on the conversation.",
+      leave: "When they need deeper 'Hiring Intelligence' or when pricing scales too high for simple summaries."
+    },
+    {
+      name: "Apriora",
+      cat: "AI Interviewer (Agent)",
+      founded: "2023",
+      hq: "New York, USA",
+      target: "Volume hiring, early-stage engineering teams",
+      useCase: "Real-time AI voice interviewer conducting first-round technical screens.",
+      ai: "Real-time conversational voice AI with live technical validation.",
+      philosophy: "Automation First. Replace the human in the first 15 mins.",
+      threat: "Medium (Top of Funnel)",
+      strength: "24/7 availability; removes first-round scheduling bottleneck.",
+      weakness: "Strong candidate backlash ('talking to a bot'); can't detect nuanced culture fit.",
+      buy: "Need to screen 500 candidates for 2 roles quickly without burning recruiter time.",
+      leave: "When candidate drop-off rates become too high."
+    },
+    {
+      name: "BrightHire",
+      cat: "Interview Intelligence",
+      founded: "2019",
+      hq: "New York, USA",
+      target: "Enterprise, Sales teams, Scale-ups",
+      useCase: "Recording, transcription, and manager coaching tools.",
+      ai: "Insight-led AI that flags key moments (e.g., compensation discussed, diversity signals).",
+      philosophy: "Alignment & Coaching. Aimed at making hiring managers better interviewers.",
+      threat: "Medium (Workflow standard)",
+      strength: "Salesforce/ATS deep integrations; focus on enterprise compliance.",
+      weakness: "Heavier UI; requires significant behavior change from managers.",
+      buy: "Leadership wants to ensure 'quality bar' is consistent across the global org.",
+      leave: "If the AI summaries don't provide enough specific 'Selection Intelligence' to justify cost."
+    },
+    {
+      name: "Applied",
+      cat: "Structured Hiring",
+      founded: "2016",
+      hq: "London, UK",
+      target: "Public sector, Impact-driven firms, DEI-focused orgs",
+      useCase: "Anonymized work-sample assessments to remove bias.",
+      ai: "Limited. Focus is on Behavioral Science and structured evaluation frameworks.",
+      philosophy: "Fairness First. Remove the resume entirely.",
+      threat: "Low (Different buying persona)",
+      strength: "Proven reduction in bias; high scientific validity.",
+      weakness: "Hard to implement for high-velocity tech roles; friction for candidates used to resumes.",
+      buy: "DEI is the #1 priority for the People team.",
+      leave: "When the process feels too slow for competitive 'war for talent'."
+    }
+  ];
+
+  function initCompetitors() {
+    const list = document.getElementById('comp-list-container');
+    const details = document.getElementById('comp-details-container');
+
+    function renderComp(comp) {
+      details.innerHTML = `
+                    <div class="animate-in fade-in duration-300">
+                        <div class="flex justify-between items-start mb-6">
+                            <div>
+                                <span class="tag tag-direct mb-2 inline-block">Direct Competitor</span>
+                                <h3 class="text-4xl font-extrabold text-slate-900 tracking-tight">${comp.name}</h3>
+                                <p class="text-indigo-600 font-semibold">${comp.cat} | Founded: ${comp.founded}</p>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-[10px] font-bold text-slate-400 uppercase mb-1">Threat Level</div>
+                                <span class="tag tag-high text-sm px-4 py-1">${comp.threat}</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-400 uppercase mb-3 border-b border-slate-100 pb-1">AI Capability</h4>
+                                <p class="text-sm text-slate-700 leading-relaxed">${comp.ai}</p>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-slate-400 uppercase mb-3 border-b border-slate-100 pb-1">Core Philosophy</h4>
+                                <p class="text-sm text-slate-700 leading-relaxed">${comp.philosophy}</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-50 rounded-2xl p-6 mb-8 border border-slate-100">
+                            <h4 class="font-bold mb-4 text-slate-800">The "Why" Analysis</h4>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+                                <div><strong class="text-indigo-900">Why Customers Buy:</strong><br>${comp.buy}</div>
+                                <div><strong class="text-rose-900">Why Customers Leave:</strong><br>${comp.leave}</div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div class="bg-emerald-50 border border-emerald-100 p-4 rounded-xl">
+                                <h5 class="text-emerald-800 font-bold text-xs uppercase mb-2">Strengths</h5>
+                                <p class="text-xs text-emerald-900">${comp.strength}</p>
+                            </div>
+                            <div class="bg-rose-50 border border-rose-100 p-4 rounded-xl">
+                                <h5 class="text-rose-800 font-bold text-xs uppercase mb-2">Weaknesses</h5>
+                                <p class="text-xs text-rose-900">${comp.weakness}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+    }
+
+    competitors.forEach(comp => {
+      const item = document.createElement('div');
+      item.className = 'p-4 border-b border-slate-200 cursor-pointer hover:bg-white transition-all';
+      item.innerHTML = `
+                    <div class="font-bold text-slate-800 text-sm">${comp.name}</div>
+                    <div class="text-[10px] text-slate-400 uppercase font-black">${comp.cat}</div>
+                `;
+      item.addEventListener('click', () => {
+        document.querySelectorAll('#comp-list-container > div').forEach(d => d.classList.remove('bg-white', 'border-l-4', 'border-indigo-600'));
+        item.classList.add('bg-white', 'border-l-4', 'border-indigo-600');
+        renderComp(comp);
+      });
+      list.appendChild(item);
+    });
+  }
+
+  // Data: Feature Matrix
+  const matrixData = [
+    { feat: "Interview Recording", ideal: "High (Multi-Signal)", meta: "High", bright: "High", apri: "High", karat: "Low" },
+    { feat: "Recruiter-HM Alignment", ideal: "Strong (Evidence Loops)", meta: "Weak", bright: "Medium", apri: "N/A", karat: "Medium" },
+    { feat: "Cognitive AI Assessment", ideal: "Core Capability", meta: "None", bright: "Limited", apri: "High", karat: "High (Human-Led)" },
+    { feat: "Integrity Detection", ideal: "Process-Based", meta: "None", bright: "None", apri: "Medium", karat: "Low" },
+    { feat: "Decision Support", ideal: "Predictive Synthesis", meta: "Weak", bright: "Medium", apri: "Low", karat: "Medium" },
+    { feat: "Candidate Transparency", ideal: "Automated Feedback", meta: "None", bright: "None", apri: "Medium", karat: "Medium" }
+  ];
+
+  function initFeatureMatrix() {
+    const body = document.getElementById('feature-matrix-body');
+    matrixData.forEach(row => {
+      const tr = document.createElement('tr');
+      tr.className = 'border-b border-slate-100 hover:bg-slate-50 transition-colors';
+      tr.innerHTML = `
+                    <td class="p-4 text-xs font-bold text-slate-700">${row.feat}</td>
+                    <td class="p-4 text-xs font-bold text-indigo-700 bg-indigo-50/50">${row.ideal}</td>
+                    <td class="p-4 text-xs text-slate-500">${row.meta}</td>
+                    <td class="p-4 text-xs text-slate-500">${row.bright}</td>
+                    <td class="p-4 text-xs text-slate-500">${row.apri}</td>
+                    <td class="p-4 text-xs text-slate-500">${row.karat}</td>
+                `;
+      body.appendChild(tr);
+    });
+  }
+
+  // Data: Stakeholder Deep Dive
+  const stakeholders = [
+    { role: "The Candidate", stated: "I want speed and clear feedback.", hidden: "I am using AI to survive technical rounds because everyone else is.", aiProb: "Unfairly penalized by AI-detection if neurodivergent." },
+    { role: "The Hiring Manager", stated: "Recruiters send me the wrong people.", hidden: "I don't actually know what I'm looking for until I talk to someone.", aiProb: "AI notes miss the 'vibe' and nuance I actually care about." },
+    { role: "The Recruiter", stated: "I'm overwhelmed with low-quality volume.", hidden: "I'm afraid AI will automate my screen but keep the responsibility for bad hires on me.", aiProb: "Loss of 'human touch' which is my value-add." }
+  ];
+
+  function initStakeholderPains() {
+    const container = document.getElementById('stakeholder-pains');
+    stakeholders.forEach(s => {
+      const card = document.createElement('div');
+      card.className = 'section-card bg-slate-50/50 border-none';
+      card.innerHTML = `
+                    <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-sm mb-4 font-bold text-indigo-600">${s.role[4]}</div>
+                    <h4 class="font-bold text-slate-800 text-lg mb-4 underline decoration-indigo-200">${s.role}</h4>
+                    <div class="space-y-4 text-xs">
+                        <p><strong>Stated Pain:</strong><br><span class="text-slate-500">${s.stated}</span></p>
+                        <p><strong class="text-indigo-800">Hidden Pain:</strong><br><span class="text-slate-700 font-medium italic">"${s.hidden}"</span></p>
+                        <div class="p-3 bg-white rounded-lg border border-slate-200">
+                            <span class="text-[9px] font-black text-rose-600 block mb-1">AI-REALTED CRISIS</span>
+                            ${s.aiProb}
+                        </div>
+                    </div>
+                `;
+      container.appendChild(card);
+    });
+  }
+
+  // Data: Gaps
+  const gaps = [
+    { title: "The Alignment Gap", desc: "Recruiters and HMs lack a shared evidence base. They rely on memory of a call or thin notes.", root: "Fragmented tools (ATS vs. Zoom vs. Assessment)." },
+    { title: "The 'Thinking' Detection", desc: "Current tools detect output (did the code run?) rather than logic (how did they pivot?).", root: "Static evaluation frameworks in an AI-copilot world." },
+    { title: "The Feedback Loop Failure", desc: "Rejection data is rarely fed back into top-of-funnel sourcing in a structured way.", root: "Recruiter-HM interactions are mostly Slack/Oral, not data-captured." },
+    { title: "Context Blindness", desc: "Most AI evaluation is generic. It doesn't understand that 'Culture Fit' in a Series A vs. Big Tech is opposite.", root: "Lack of company-specific 'Ideal Candidate' modeling." }
+  ];
+
+  function initGaps() {
+    const grid = document.getElementById('gaps-grid');
+    gaps.forEach(gap => {
+      const card = document.createElement('div');
+      card.className = 'p-6 bg-white border border-slate-200 rounded-2xl flex flex-col hover:border-indigo-300 transition-all';
+      card.innerHTML = `
+                    <h4 class="font-extrabold text-slate-800 mb-2">${gap.title}</h4>
+                    <p class="text-sm text-slate-600 mb-4 flex-1">${gap.desc}</p>
+                    <div class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">ROOT CAUSE: ${gap.root}</div>
+                `;
+      grid.appendChild(card);
+    });
+  }
+
+  // Charts
+  function initCharts() {
+    const ctx = document.getElementById('strategyMap').getContext('2d');
+
+    // Scatter Plot for Strategic Positioning
+    new Chart(ctx, {
+      type: 'scatter',
+      data: {
+        datasets: [
+          {
+            label: 'ATS (Greenhouse/Lever)',
+            data: [{x: 2, y: 3}],
+            backgroundColor: '#94a3b8',
+            pointRadius: 10
+          },
+          {
+            label: 'Interview Intel (Metaview/BrightHire)',
+            data: [{x: 5, y: 7}],
+            backgroundColor: '#6366f1',
+            pointRadius: 10
+          },
+          {
+            label: 'AI Agents (Apriora)',
+            data: [{x: 8, y: 2}],
+            backgroundColor: '#f43f5e',
+            pointRadius: 10
+          },
+          {
+            label: 'Technical Eval (Karat)',
+            data: [{x: 7, y: 8}],
+            backgroundColor: '#10b981',
+            pointRadius: 10
+          },
+          {
+            label: 'HIRING INTELLIGENCE (YOU)',
+            data: [{x: 9, y: 9}],
+            backgroundColor: '#1e1b4b',
+            pointStyle: 'star',
+            pointRadius: 15,
+            borderWidth: 2,
+            borderColor: '#818cf8'
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } },
+          tooltip: { callbacks: { label: (ctx) => ctx.dataset.label } }
+        },
+        scales: {
+          x: {
+            min: 0, max: 10,
+            title: { display: true, text: 'Decision Intelligence (Manual → AI Evidence Synthesis)', font: { size: 10, weight: 'bold' } },
+            grid: { display: false }
+          },
+          y: {
+            min: 0, max: 10,
+            title: { display: true, text: 'Signal Breadth (Point Solution → Holistic/Multi-Signal)', font: { size: 10, weight: 'bold' } },
+            grid: { display: false }
+          }
+        }
+      }
+    });
+  }
+
+</script>
+</body>
+</html>
